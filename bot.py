@@ -4,7 +4,7 @@ import subprocess
 from discord.ext import commands
 
 # --- Configuration & Token ---
-SUPERUSER_NAME = "master_ard"  # Your exact Discord username
+SUPERUSER_NAME = "SETTHISBEFORERUNNING"  # Your exact Discord username
 ALLOWED_USERS_FILE = "allowed_users.txt"
 
 try:
@@ -53,11 +53,11 @@ def is_allowed():
     return commands.check(predicate)
 
 def is_superuser():
-    """Custom check that ONLY allows master_ard."""
+    """Custom check that ONLY allows set superuser user."""
     async def predicate(ctx):
         if str(ctx.author) == SUPERUSER_NAME or ctx.author.name == SUPERUSER_NAME:
             return True
-        await ctx.send("⛔ Only the bot master @ard can use this command.")
+        await ctx.send("⛔ Only the bot superuser <YOURNAME> can use this command.")
         return False
     return commands.check(predicate)
 # -----------------------------------
@@ -70,7 +70,7 @@ async def on_ready():
 @bot.command()
 @is_superuser()
 async def grant(ctx, member: discord.Member):
-    """Grants a user access to the bot's commands. Only master_ard can run this."""
+    """Grants a user access to the bot's commands. Only superuser can run this."""
     save_allowed_user(member.id)
     await ctx.send(f"✅ Granted bot permissions to {member.mention}. They can now use all commands except `!grant`.")
 
